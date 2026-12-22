@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  /* One palette. Off-black base, bone ink, single molten accent. */
+  --color-void: #08080a;
+  --color-surface: #101014;
+  --color-line: #1e1e24;
+  --color-ink: #ece9e4;
+  --color-muted: #78787f;
+  --color-molten: #ff4d17;
+
+  /* Motion tokens — strong curves, not the browser built-ins. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color-scheme: dark;
+  }
+
+  /* The WebGL canvas sits at z-0 behind the content. Body must stay
+     transparent — an in-flow background here paints over it. */
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-molten);
+    color: var(--color-void);
+  }
+
+  /* Shape lock: everything is sharp. No mixed radius system. */
+  * {
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-molten);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small uppercase mono label. Budget: max 1 per 3 sections. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* Headline mask reveal: each line clipped by its own overflow-hidden parent. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .line-mask > span {
+    display: block;
+    will-change: transform;
+  }
+}
+
+/* Reduced motion: keep opacity/color transitions, drop travel. */
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span {
+    transform: none !important;
+  }
+}
